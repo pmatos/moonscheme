@@ -4,11 +4,16 @@
   "targets": {
     "repl_native.mbt": ["not", ["or", "wasm", "wasm-gc", "js"]],
     "main_native.mbt": ["not", ["or", "wasm", "wasm-gc", "js"]],
-    "main_wasm.mbt": ["or", "wasm", "wasm-gc", "js"]
+    "main_wasm.mbt": ["or", "wasm", "wasm-gc", "js"],
+    "wasm_exports.mbt": ["or", "wasm", "wasm-gc", "js"]
   },
   "link": {
     "wasm-gc": {
-      "exports": []
+      "exports": [
+        "wasm_eval",
+        "wasm_reset_env"
+      ],
+      "use-js-builtin-string": true
     },
     "native": {}
   }

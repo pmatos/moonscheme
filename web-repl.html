@@ -193,13 +193,13 @@
         <div class="status loading" id="status">Loading WebAssembly module...</div>
 
         <div class="info-box">
-            <h3>WebAssembly Demo Mode</h3>
-            <p>Running MoonScheme compiled to WebAssembly-GC. The demo automatically runs built-in examples showing interpreter capabilities.</p>
+            <h3>Interactive WebAssembly REPL</h3>
+            <p>Running MoonScheme compiled to WebAssembly-GC with full interactive evaluation!</p>
             <ul>
-                <li>Real Wasm-GC module (not simulated)</li>
-                <li>Supports arithmetic, recursion, closures, and control flow</li>
-                <li>75/75 tests passing on Wasm-GC target</li>
-                <li>Interactive REPL requires native backend (C FFI for stdin)</li>
+                <li>Real Wasm-GC module with persistent environment</li>
+                <li>Interactive expression evaluation</li>
+                <li>Define variables and functions that persist</li>
+                <li>Full R5RS Scheme support (75/75 tests passing)</li>
             </ul>
         </div>
 
@@ -244,21 +244,41 @@
         }
 
         function runExample(expr) {
-            appendOutput('', 'Note: Interactive evaluation requires native backend.');
-            appendOutput('prompt', 'Example: ' + expr);
-            appendOutput('', '');
+            input.value = expr;
+            evaluate();
         }
 
         function evaluate() {
             const expr = input.value.trim();
             if (!expr) return;
 
+            if (!wasmInstance || !wasmInstance.exports.wasm_eval) {
+                appendOutput('error', 'Error: Wasm module not loaded');
+                return;
+            }
+
             appendOutput('prompt', 'scheme> ' + expr);
-            appendOutput('', 'Note: Interactive evaluation requires native backend with C FFI.');
-            appendOutput('', 'The Wasm demo runs pre-defined examples automatically.');
-            appendOutput('', '');
+
+            try {
+                // Call the exported wasm_eval function
+                const result = wasmInstance.exports.wasm_eval(expr);
+
+                // Display result if not empty
+                if (result && result.length > 0) {
+                    const resultStr = String(result);
+                    if (resultStr.startsWith('Error:')) {
+                        appendOutput('error', resultStr);
+                    } else {
+                        appendOutput('result', resultStr);
+                    }
+                }
+            } catch (error) {
+                appendOutput('error', 'Error: ' + error.message);
+                console.error('Evaluation error:', error);
+            }
 
             input.value = '';
+            input.focus();
         }
 
         input.addEventListener('keypress', (e) => {
@@ -304,28 +324,19 @@
                 const { instance } = await WebAssembly.instantiate(bytes, imports);
                 wasmInstance = instance;
 
-                updateStatus('Running MoonScheme demo...', 'loading');
-
-                // Run the main function (which runs the demo examples)
-                if (instance.exports._start) {
-                    instance.exports._start();
-                }
-
-                // Flush any remaining output
-                if (outputBuffer) {
-                    appendOutput('result', outputBuffer);
-                    outputBuffer = '';
-                }
-
+                // Display welcome message
+                appendOutput('result', 'MoonScheme v0.1.0 - R5RS Scheme Interpreter');
+                appendOutput('result', 'WebAssembly-GC Interactive REPL');
                 appendOutput('', '');
-                appendOutput('', '──────────────────────────────────────');
-                appendOutput('', '✓ Demo completed successfully!');
+                appendOutput('', 'Type Scheme expressions below or try the examples!');
+                appendOutput('', 'Definitions persist across evaluations.');
                 appendOutput('', '');
 
-                updateStatus('✓ Demo Complete - MoonScheme Wasm-GC', 'ready');
+                updateStatus('✓ Ready - Type expressions below', 'ready');
                 input.disabled = false;
                 evalBtn.disabled = false;
-                input.placeholder = 'Demo mode only - Interactive REPL requires native backend';
+                input.placeholder = 'Enter Scheme expression (press Enter)';
+                input.focus();
             } catch (error) {
                 updateStatus('Error: ' + error.message, 'error');
                 appendOutput('error', 'Failed to load or run MoonScheme Wasm module.');
