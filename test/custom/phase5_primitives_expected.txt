@@ -1,0 +1,37 @@
+GNU Guile 3.0.10
+Copyright (C) 1995-2024 Free Software Foundation, Inc.
+
+Guile comes with ABSOLUTELY NO WARRANTY; for details type `,show w'.
+This program is free software, and you are welcome to redistribute it
+under certain conditions; type `,show c' for details.
+
+Enter `,help' for help.
+$1 = 6
+$2 = 5
+$3 = 24
+$4 = 10
+$5 = #t
+$6 = #f
+$7 = #t
+$8 = #f
+$9 = #t
+$10 = #t
+$11 = #t
+$12 = (1 . 2)
+$13 = 1
+$14 = 2
+$15 = (1 2 3)
+$16 = #t
+$17 = #f
+$18 = #t
+$19 = #f
+$20 = #t
+$21 = #f
+$22 = #t
+$23 = #t
+$24 = #t
+$25 = #t
+$26 = 3
+$27 = 10
+$28 = 120
+

@@ -1,0 +1,8 @@
+{
+  "import": [
+    {
+      "path": "pmatos/moonscheme/src",
+      "alias": "moonscheme"
+    }
+  ]
+}

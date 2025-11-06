@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<title>guile.git - Moved to https://codeberg.org/guile/guile | GNU Guile</title>
+<meta name='generator' content='cgit v1.2.3'/>
+<meta name='robots' content='index, nofollow'/>
+<link rel='stylesheet' type='text/css' href='/cgit-css/cgit.css'/>
+<link rel='shortcut icon' href='/gitweb/git-favicon.png'/>
+<link rel='alternate' title='Atom feed' href='https://cgit.git.savannah.gnu.org/cgit/guile.git/atom/?h=main' type='application/atom+xml'/>
+<link rel='vcs-git' href='git://git.git.savannah.gnu.org/guile.git' title='guile.git Git repository'/>
+<link rel='vcs-git' href='https://https.git.savannah.gnu.org/git/guile.git' title='guile.git Git repository'/>
+<link rel='vcs-git' href='ssh://git.savannah.gnu.org/srv/git/guile.git' title='guile.git Git repository'/>
+</head>
+<body>
+<div id='cgit'><table id='header'>
+<tr>
+<td class='logo' rowspan='2'><a href='/cgit/'><img src='/cgit-css/cgit.png' alt='cgit logo'/></a></td>
+<td class='main'><a href='/cgit/'>index</a> : <a href='/cgit/guile.git/'>guile.git</a></td><td class='form'><form method='get'>
+<select name='h' onchange='this.form.submit();'>
+<option value='branch_release-1-4'>branch_release-1-4</option>
+<option value='branch_release-1-6'>branch_release-1-6</option>
+<option value='branch_release-1-8'>branch_release-1-8</option>
+<option value='cky-hygienic-macros'>cky-hygienic-macros</option>
+<option value='compile-to-js-merge'>compile-to-js-merge</option>
+<option value='excise-ltdl'>excise-ltdl</option>
+<option value='historical/wip-1-8-mingw-build'>historical/wip-1-8-mingw-build</option>
+<option value='lightening'>lightening</option>
+<option value='lightning'>lightning</option>
+<option value='lloda-array-cleanup'>lloda-array-cleanup</option>
+<option value='lloda-array-support'>lloda-array-support</option>
+<option value='lloda-squash0'>lloda-squash0</option>
+<option value='lloda-squash1'>lloda-squash1</option>
+<option value='lua'>lua</option>
+<option value='main' selected='selected'>main</option>
+<option value='mingw-guile-3.0'>mingw-guile-3.0</option>
+<option value='nan-boxing'>nan-boxing</option>
+<option value='r7rs-wip'>r7rs-wip</option>
+<option value='stable-2.0'>stable-2.0</option>
+<option value='stable-2.2'>stable-2.2</option>
+<option value='stable-2.2-wip-exception-truncate'>stable-2.2-wip-exception-truncate</option>
+<option value='ttn-back-in-the-saddle'>ttn-back-in-the-saddle</option>
+<option value='use-minigmp'>use-minigmp</option>
+<option value='wip-3.2'>wip-3.2</option>
+<option value='wip-bpt-elisp'>wip-bpt-elisp</option>
+<option value='wip-compiler'>wip-compiler</option>
+<option value='wip-cuirass-ci'>wip-cuirass-ci</option>
+<option value='wip-cygwin-guile-2.2'>wip-cygwin-guile-2.2</option>
+<option value='wip-elisp'>wip-elisp</option>
+<option value='wip-elisp-rebased'>wip-elisp-rebased</option>
+<option value='wip-ethreads'>wip-ethreads</option>
+<option value='wip-exception-truncate'>wip-exception-truncate</option>
+<option value='wip-exceptions'>wip-exceptions</option>
+<option value='wip-finalizers'>wip-finalizers</option>
+<option value='wip-gnulib-update'>wip-gnulib-update</option>
+<option value='wip-inlinable-exports'>wip-inlinable-exports</option>
+<option value='wip-itimer-checks'>wip-itimer-checks</option>
+<option value='wip-lightening-riscv'>wip-lightening-riscv</option>
+<option value='wip-lloda'>wip-lloda</option>
+<option value='wip-load-lang'>wip-load-lang</option>
+<option value='wip-mingw'>wip-mingw</option>
+<option value='wip-mingw-2025'>wip-mingw-2025</option>
+<option value='wip-mingw-guile-2.2'>wip-mingw-guile-2.2</option>
+<option value='wip-modernize-autotools'>wip-modernize-autotools</option>
+<option value='wip-new-tagging'>wip-new-tagging</option>
+<option value='wip-new-tagging-bis-broken'>wip-new-tagging-bis-broken</option>
+<option value='wip-nj-locks-nc'>wip-nj-locks-nc</option>
+<option value='wip-nj-thread-safety'>wip-nj-thread-safety</option>
+<option value='wip-r7rs'>wip-r7rs</option>
+<option value='wip-raeburn-misc'>wip-raeburn-misc</option>
+<option value='wip-replace-ltdl-with-gmodule'>wip-replace-ltdl-with-gmodule</option>
+<option value='wip-retagging'>wip-retagging</option>
+<option value='wip-sassy'>wip-sassy</option>
+<option value='wip-stime'>wip-stime</option>
+<option value='wip-streams'>wip-streams</option>
+<option value='wip-tailify'>wip-tailify</option>
+<option value='wip-threaded-http-server'>wip-threaded-http-server</option>
+<option value='wip-threads-and-fork'>wip-threads-and-fork</option>
+<option value='wip-tree-il-sourcev'>wip-tree-il-sourcev</option>
+<option value='wip-vector-cleanup'>wip-vector-cleanup</option>
+<option value='wip-whippet'>wip-whippet</option>
+</select> <input type='submit' value='switch'/></form></td></tr>
+<tr><td class='sub'>Moved to https://codeberg.org/guile/guile | GNU Guile</td><td class='sub right'></td></tr></table>
+<table class='tabs'><tr><td>
+<a href='/cgit/guile.git/'>summary</a><a href='/cgit/guile.git/refs/'>refs</a><a href='/cgit/guile.git/log/'>log</a><a href='/cgit/guile.git/tree/'>tree</a><a href='/cgit/guile.git/commit/'>commit</a><a href='/cgit/guile.git/diff/'>diff</a></td><td class='form'><form class='right' method='get' action='/cgit/guile.git/log/'>
+<select name='qt'>
+<option value='grep'>log msg</option>
+<option value='author'>author</option>
+<option value='committer'>committer</option>
+<option value='range'>range</option>
+</select>
+<input class='txt' type='search' size='10' name='q' value=''/>
+<input type='submit' value='search'/>
+</form>
+</td></tr></table>
+<div class='content'><div class='error'>Not found</div>
+</div> <!-- class=content -->
+<div class='footer'>generated by <a href='https://git.zx2c4.com/cgit/about/'>cgit v1.2.3</a> (<a href='https://git-scm.com/'>git 2.39.1</a>) at 2025-11-06 12:45:11 +0000</div>
+</div> <!-- id=cgit -->
+</body>
+</html>

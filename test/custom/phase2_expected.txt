@@ -1,0 +1,47 @@
+GNU Guile 3.0.10
+Copyright (C) 1995-2024 Free Software Foundation, Inc.
+
+Guile comes with ABSOLUTELY NO WARRANTY; for details type `,show w'.
+This program is free software, and you are welcome to redistribute it
+under certain conditions; type `,show c' for details.
+
+Enter `,help' for help.
+$1 = #t
+$2 = #f
+$3 = 42
+$4 = -17
+$5 = 3.14
+$6 = -2.718
+$7 = "hello"
+$8 = "world"
+$9 = ""
+$10 = "string with spaces"
+$11 = #\a
+$12 = #\b
+$13 = #\space
+$14 = #\newline
+$15 = symbol
+$16 = another-symbol
+$17 = symbol-with-123
+$18 = ()
+$19 = (1 . 2)
+$20 = 1
+$21 = 2
+$22 = (1 2 3)
+$23 = (1 2 3)
+$24 = (1 2 3)
+$25 = 1
+$26 = (2 3)
+$27 = 2
+$28 = #t
+$29 = #f
+$30 = #t
+$31 = #f
+$32 = #t
+$33 = #f
+$34 = #t
+$35 = #f
+$36 = #t
+$37 = #t
+$38 = #f
+scheme@(guile-user)> 
