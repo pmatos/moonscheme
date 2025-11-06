@@ -145,16 +145,66 @@ fn main {
 
 ### WebAssembly Usage
 
-The Wasm-GC target can be used in web browsers or Node.js:
+MoonScheme supports both WebAssembly targets (Wasm and Wasm-GC) and can run in multiple environments.
+
+#### Quick Start with moon run
+
+The easiest way to test the Wasm-GC target is using MoonBit's built-in runner:
+
+```bash
+# Run directly with moon (uses internal Wasm runtime)
+moon run --target wasm-gc src
+```
+
+This will output:
+```
+Note: Interactive REPL is only available on the native backend.
+Running example demonstrations instead:
+
+MoonScheme v0.1.0 - R5RS Scheme Interpreter
+...
+scheme> (+ 1 2 3)
+6
+scheme> (factorial 5)
+120
+```
+
+#### Using External Wasm Runtimes
+
+MoonScheme's Wasm-GC output can run on various WebAssembly runtimes:
+
+**1. Wasmtime** (Recommended for standalone testing)
+
+```bash
+# Install wasmtime
+curl https://wasmtime.dev/install.sh -sSf | bash
+
+# Build for Wasm-GC
+moon build --target wasm-gc
+
+# Run with wasmtime
+wasmtime run target/wasm-gc/release/build/src/src.wasm
+```
+
+**2. Node.js** (v20+ with Wasm-GC support)
 
 ```bash
 # Build for Wasm-GC
 moon build --target wasm-gc
 
-# Output is at: target/wasm-gc/release/build/src/src.wasm
+# Run with Node.js
+node --experimental-wasm-gc -e "
+  const fs = require('fs');
+  const bytes = fs.readFileSync('target/wasm-gc/release/build/src/src.wasm');
+  WebAssembly.instantiate(bytes, {
+    spectest: {
+      print_char: (c) => process.stdout.write(String.fromCharCode(c))
+    }
+  }).then(result => result.instance.exports._start());
+"
 ```
 
-#### Using in the Browser
+**3. Browser**
 
 Create an HTML file:
 

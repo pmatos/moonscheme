@@ -35,6 +35,4 @@ pub fn repl_example() -> Unit {
   }
 }
 
-fn main {
-  interactive_repl()
-}
+// Note: main() is in main_native.mbt (native) or main_wasm.mbt (wasm/js)
