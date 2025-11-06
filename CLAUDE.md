@@ -32,6 +32,19 @@ moon test --target native
 # To test specific functionality, temporarily comment out other test blocks
 ```
 
+### Running REPL Examples
+```bash
+# Build and run the example REPL session
+moon build --target native
+./target/native/release/build/src/src.exe
+
+# This runs a predefined set of examples showing:
+# - Arithmetic operations
+# - Recursive functions (factorial)
+# - Let bindings
+# - Conditional expressions (cond)
+```
+
 ### Guile Oracle Validation
 Custom test files in `test/custom/` are validated against GNU Guile as an oracle:
 ```bash
@@ -70,6 +83,17 @@ The interpreter is organized into four main modules in `src/`:
 4. **error.mbt** - Error types and result handling
    - `SchemeError` enum: All error types (UnboundVariable, TypeError, ArityError, etc.)
    - `EvalResult` enum: Result type wrapping Ok(SchemeValue) or Err(SchemeError)
+
+5. **repl.mbt** - REPL interface and evaluation
+   - `print_banner()`: Display welcome message
+   - `print_help()`: Show available commands
+   - `is_balanced()`: Check for balanced parentheses
+   - `repl_eval()`: Evaluate a single expression with error handling
+
+6. **lib.mbt** - Public API and examples
+   - `eval_scheme()`: Evaluate a Scheme expression and return string result
+   - `repl_example()`: Run demonstration REPL session with examples
+   - `main()`: Entry point running REPL examples
 
 ### Key Design Decisions
 
