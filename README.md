@@ -77,38 +77,48 @@ moon build --target native
 
 ## Usage
 
-### Running Examples
+### Interactive REPL
 
-MoonScheme includes a demonstration mode that runs example Scheme code:
+MoonScheme provides an interactive Read-Eval-Print Loop (REPL) for the native backend:
 
 ```bash
-# Build and run examples
+# Build and run the REPL
 moon build --target native
 ./target/native/release/build/src/src.exe
 ```
 
-This will output:
+This starts an interactive session:
 
-```
+```scheme
 MoonScheme v0.1.0 - R5RS Scheme Interpreter
 Type ',help' for help or ',quit' to exit
 
-Running example evaluations:
-
 scheme> (+ 1 2 3)
 6
-
 scheme> (define factorial (lambda (n) (if (= n 0) 1 (* n (factorial (- n 1))))))
-
 scheme> (factorial 5)
 120
-
 scheme> (let ((x 10) (y 20)) (+ x y))
 30
-
 scheme> (cond ((< 5 3) 'less) ((> 5 3) 'greater) (else 'equal))
 greater
+scheme> (define double
+...      (lambda (x)
+...        (* x 2)))
+scheme> (double 21)
+42
+scheme> ,quit
+Goodbye!
 ```
+
+**REPL Features:**
+- Multi-line input support (continues with `...` prompt for unbalanced expressions)
+- Command history within each session
+- Special commands: `,help`, `,quit`
+- Ctrl-D to exit
+- Proper error messages
+
+**Note:** The interactive REPL uses C FFI for stdin/stdout and is currently only available for the native backend.
 
 ### Using as a Library
 

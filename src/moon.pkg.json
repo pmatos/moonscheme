@@ -1,5 +1,6 @@
 {
   "is-main": true,
+  "native-stub": ["repl_stub.c"],
   "link": {
     "wasm-gc": {
       "exports": []

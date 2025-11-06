@@ -32,17 +32,19 @@ moon test --target native
 # To test specific functionality, temporarily comment out other test blocks
 ```
 
-### Running REPL Examples
+### Running Interactive REPL
 ```bash
-# Build and run the example REPL session
+# Build and run the interactive REPL
 moon build --target native
 ./target/native/release/build/src/src.exe
 
-# This runs a predefined set of examples showing:
-# - Arithmetic operations
-# - Recursive functions (factorial)
-# - Let bindings
-# - Conditional expressions (cond)
+# Interactive REPL features:
+# - Read-eval-print loop with proper prompts
+# - Multi-line input with continuation (... prompt)
+# - Ctrl-D (EOF) to exit
+# - ,help for help
+# - ,quit to exit
+# - Balanced parenthesis checking before evaluation
 ```
 
 ### Guile Oracle Validation
@@ -84,16 +86,20 @@ The interpreter is organized into four main modules in `src/`:
    - `SchemeError` enum: All error types (UnboundVariable, TypeError, ArityError, etc.)
    - `EvalResult` enum: Result type wrapping Ok(SchemeValue) or Err(SchemeError)
 
-5. **repl.mbt** - REPL interface and evaluation
+5. **repl.mbt** - Interactive REPL implementation
+   - `interactive_repl()`: Main interactive REPL loop
+   - `repl_loop()`: Recursive REPL loop with multi-line support
    - `print_banner()`: Display welcome message
    - `print_help()`: Show available commands
    - `is_balanced()`: Check for balanced parentheses
    - `repl_eval()`: Evaluate a single expression with error handling
+   - C FFI functions: `moonbit_read_line()`, `moonbit_print_char()` for native backend
+   - **repl_stub.c**: C stub for stdin reading and character printing
 
-6. **lib.mbt** - Public API and examples
+6. **lib.mbt** - Public API and main entry point
    - `eval_scheme()`: Evaluate a Scheme expression and return string result
-   - `repl_example()`: Run demonstration REPL session with examples
-   - `main()`: Entry point running REPL examples
+   - `repl_example()`: Run demonstration REPL session with hardcoded examples
+   - `main()`: Entry point running interactive REPL
 
 ### Key Design Decisions
 

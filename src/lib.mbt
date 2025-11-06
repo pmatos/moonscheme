@@ -36,5 +36,5 @@ pub fn repl_example() -> Unit {
 }
 
 fn main {
-  repl_example()
+  interactive_repl()
 }
