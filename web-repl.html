@@ -367,7 +367,9 @@
                     }
                 };
 
-                const { instance } = await WebAssembly.instantiate(bytes, imports);
+                const { instance } = await WebAssembly.instantiate(bytes, imports, {
+                    importedStringConstants: "_"
+                });
                 wasmInstance = instance;
 
                 // Display welcome message

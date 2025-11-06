@@ -184,3 +184,4 @@ MoonBit compiler bugs are documented in `moonbit-bugs/` with:
 - Phase 9: Guile test suite integration
 - Phase 10: REPL implementation
 - Phase 11: Documentation and examples
+- Moonbit documentation is at /home/pmatos/dev/moonbit-docs . This contains information about the moonbit language and should be checked often when there are doubts about language features and capabilities.
