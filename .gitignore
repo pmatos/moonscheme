@@ -1,0 +1,16 @@
+# MoonBit build artifacts
+target/
+
+# MoonBit bugs tracking (local only)
+moonbit-bugs/
+
+# Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
