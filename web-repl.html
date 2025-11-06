@@ -193,12 +193,13 @@
         <div class="status loading" id="status">Loading WebAssembly module...</div>
 
         <div class="info-box">
-            <h3>Simulated REPL Mode</h3>
-            <p>Note: This demo simulates the REPL using the built-in example runner. Full Wasm string marshalling requires additional glue code for MoonBit's GC types.</p>
+            <h3>WebAssembly Demo Mode</h3>
+            <p>Running MoonScheme compiled to WebAssembly-GC. The demo automatically runs built-in examples showing interpreter capabilities.</p>
             <ul>
-                <li>Built-in examples showcase interpreter capabilities</li>
+                <li>Real Wasm-GC module (not simulated)</li>
                 <li>Supports arithmetic, recursion, closures, and control flow</li>
                 <li>75/75 tests passing on Wasm-GC target</li>
+                <li>Interactive REPL requires native backend (C FFI for stdin)</li>
             </ul>
         </div>
 
@@ -226,11 +227,8 @@
         const evalBtn = document.getElementById('evalBtn');
         const statusEl = document.getElementById('status');
 
-        // Simulated REPL environment (would be replaced with Wasm calls)
-        let replState = {
-            env: {},
-            history: []
-        };
+        let wasmInstance = null;
+        let outputBuffer = '';
 
         function updateStatus(message, type = 'loading') {
             statusEl.textContent = message;
@@ -246,8 +244,9 @@
         }
 
         function runExample(expr) {
-            input.value = expr;
-            evaluate();
+            appendOutput('', 'Note: Interactive evaluation requires native backend.');
+            appendOutput('prompt', 'Example: ' + expr);
+            appendOutput('', '');
         }
 
         function evaluate() {
@@ -255,18 +254,9 @@
             if (!expr) return;
 
             appendOutput('prompt', 'scheme> ' + expr);
-
-            // Simulated evaluation (in production, this would call Wasm)
-            try {
-                // Show that this is a simulation
-                appendOutput('result', '(simulated) Processing: ' + expr);
-                appendOutput('', '');
-
-                replState.history.push(expr);
-            } catch (error) {
-                appendOutput('error', 'Error: ' + error.message);
-                appendOutput('', '');
-            }
+            appendOutput('', 'Note: Interactive evaluation requires native backend with C FFI.');
+            appendOutput('', 'The Wasm demo runs pre-defined examples automatically.');
+            appendOutput('', '');
 
             input.value = '';
         }
@@ -279,34 +269,78 @@
 
         // Initialization
         async function initialize() {
-            updateStatus('Initializing...', 'loading');
+            updateStatus('Loading WebAssembly module...', 'loading');
 
-            // Simulate loading delay
-            await new Promise(resolve => setTimeout(resolve, 500));
+            try {
+                // Fetch and instantiate the Wasm module
+                const response = await fetch('target/wasm-gc/release/build/src/src.wasm');
+                if (!response.ok) {
+                    throw new Error(`Failed to fetch Wasm module: ${response.status} ${response.statusText}`);
+                }
 
-            // In production, this would load the Wasm module:
-            // const response = await fetch('target/wasm-gc/release/build/src/src.wasm');
-            // const bytes = await response.arrayBuffer();
-            // const { instance } = await WebAssembly.instantiate(bytes);
+                const bytes = await response.arrayBuffer();
 
-            appendOutput('result', 'MoonScheme v0.1.0 - R5RS Scheme Interpreter');
-            appendOutput('result', 'WebAssembly Demo (Simulated Mode)');
-            appendOutput('', '');
-            appendOutput('', 'Note: Full Wasm integration requires additional string marshalling.');
-            appendOutput('', 'Click the example buttons above to see Scheme expressions!');
-            appendOutput('', '');
+                // Provide the import functions that MoonBit runtime needs
+                const imports = {
+                    spectest: {
+                        print_char: (charCode) => {
+                            const char = String.fromCharCode(charCode);
+                            if (char === '\n') {
+                                if (outputBuffer) {
+                                    // Determine output type based on content
+                                    const type = outputBuffer.startsWith('scheme>') ? 'prompt' :
+                                                outputBuffer.startsWith('Error:') ? 'error' :
+                                                outputBuffer.match(/^\d+$/) || outputBuffer.match(/^[#'(]/) ? 'result' : '';
+                                    appendOutput(type, outputBuffer);
+                                    outputBuffer = '';
+                                }
+                            } else {
+                                outputBuffer += char;
+                            }
+                        }
+                    }
+                };
 
-            updateStatus('Ready (Simulation Mode)', 'ready');
-            input.disabled = false;
-            evalBtn.disabled = false;
-            input.focus();
+                const { instance } = await WebAssembly.instantiate(bytes, imports);
+                wasmInstance = instance;
+
+                updateStatus('Running MoonScheme demo...', 'loading');
+
+                // Run the main function (which runs the demo examples)
+                if (instance.exports._start) {
+                    instance.exports._start();
+                }
+
+                // Flush any remaining output
+                if (outputBuffer) {
+                    appendOutput('result', outputBuffer);
+                    outputBuffer = '';
+                }
+
+                appendOutput('', '');
+                appendOutput('', '──────────────────────────────────────');
+                appendOutput('', '✓ Demo completed successfully!');
+                appendOutput('', '');
+
+                updateStatus('✓ Demo Complete - MoonScheme Wasm-GC', 'ready');
+                input.disabled = false;
+                evalBtn.disabled = false;
+                input.placeholder = 'Demo mode only - Interactive REPL requires native backend';
+            } catch (error) {
+                updateStatus('Error: ' + error.message, 'error');
+                appendOutput('error', 'Failed to load or run MoonScheme Wasm module.');
+                appendOutput('error', 'Error: ' + error.message);
+                appendOutput('', '');
+                appendOutput('', 'Make sure you:');
+                appendOutput('', '1. Built the Wasm-GC target: moon build --target wasm-gc');
+                appendOutput('', '2. Are serving this page via HTTP (not file://)');
+                appendOutput('', '3. Have a browser with Wasm-GC support (Chrome 119+, Firefox 120+)');
+                console.error('Initialization error:', error);
+            }
         }
 
         // Start initialization
-        initialize().catch(error => {
-            updateStatus('Error loading module: ' + error.message, 'error');
-            console.error('Initialization error:', error);
-        });
+        initialize();
     </script>
 </body>
 </html>

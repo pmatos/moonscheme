@@ -204,9 +204,24 @@ node --experimental-wasm-gc -e "
 "
 ```
 
-**3. Browser**
+**3. Browser** (Chrome 119+, Firefox 120+)
 
-Create an HTML file:
+MoonScheme includes a ready-to-use web demo:
+
+```bash
+# Build Wasm-GC target
+moon build --target wasm-gc
+
+# Start local server
+python3 -m http.server 8000
+
+# Open browser to:
+# http://localhost:8000/web-repl.html
+```
+
+The web demo automatically runs built-in examples. For complete instructions, see [WEB_DEMO.md](WEB_DEMO.md).
+
+**Quick Browser Example** - Create an HTML file:
 
 ```html
 <!DOCTYPE html>
