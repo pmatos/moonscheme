@@ -194,31 +194,22 @@
 
         <div class="info-box">
             <h3>Interactive WebAssembly REPL</h3>
-            <p>Running MoonScheme compiled to WebAssembly-GC with full interactive evaluation!</p>
+            <p>Running MoonScheme compiled to WebAssembly-GC with full interactivity.</p>
             <ul>
-                <li>Real Wasm-GC module with persistent environment</li>
-                <li>Interactive expression evaluation</li>
-                <li>Define variables and functions that persist</li>
+                <li>Real Wasm-GC module with JavaScript String Builtins</li>
+                <li>Type expressions and press Enter or click Evaluate</li>
+                <li>Persistent environment - definitions persist across evaluations</li>
                 <li>Full R5RS Scheme support (75/75 tests passing)</li>
             </ul>
         </div>
 
         <div id="output"></div>
 
-        <div class="examples">
-            <h3>Try These Examples:</h3>
-            <span class="example-btn" onclick="runExample('(+ 1 2 3)')">Arithmetic</span>
-            <span class="example-btn" onclick="runExample('(define factorial (lambda (n) (if (= n 0) 1 (* n (factorial (- n 1))))))')">Define Factorial</span>
-            <span class="example-btn" onclick="runExample('(factorial 5)')">Call Factorial</span>
-            <span class="example-btn" onclick="runExample('(let ((x 10) (y 20)) (+ x y))')">Let Binding</span>
-            <span class="example-btn" onclick="runExample('(cond ((< 5 3) \\'less) ((> 5 3) \\'greater) (else \\'equal))')">Conditionals</span>
-            <span class="example-btn" onclick="runExample('(letrec ((fib (lambda (n) (if (< n 2) n (+ (fib (- n 1)) (fib (- n 2))))))) (fib 10))')">Fibonacci</span>
+        <div class="input-container">
+            <input type="text" id="input" placeholder="Enter Scheme expression..." autocomplete="off">
+            <button id="evalBtn">Evaluate</button>
         </div>
 
-        <div class="input-container">
-            <input type="text" id="input" placeholder="Enter Scheme expression (press Enter)" disabled>
-            <button onclick="evaluate()" id="evalBtn" disabled>Evaluate</button>
-        </div>
     </div>
 
     <script>
@@ -245,10 +236,10 @@
 
         function runExample(expr) {
             input.value = expr;
-            evaluate();
+            evaluateScheme();
         }
 
-        function evaluate() {
+        function evaluateScheme() {
             const expr = input.value.trim();
             if (!expr) return;
 
@@ -261,15 +252,27 @@
 
             try {
                 // Call the exported wasm_eval function
+                console.log('Input expression:', expr);
+                console.log('Input type:', typeof expr);
+                console.log('Input length:', expr.length);
+
                 const result = wasmInstance.exports.wasm_eval(expr);
 
-                // Display result if not empty
-                if (result && result.length > 0) {
-                    const resultStr = String(result);
-                    if (resultStr.startsWith('Error:')) {
-                        appendOutput('error', resultStr);
-                    } else {
-                        appendOutput('result', resultStr);
+                console.log('Raw result:', result);
+                console.log('Result type:', typeof result);
+                console.log('Result is string:', typeof result === 'string');
+
+                // With JS string builtins, result should be a JS string directly
+                if (result !== null && result !== undefined) {
+                    const resultStr = typeof result === 'string' ? result : String(result);
+                    console.log('Result string:', resultStr);
+
+                    if (resultStr.length > 0) {
+                        if (resultStr.startsWith('Error:')) {
+                            appendOutput('error', resultStr);
+                        } else {
+                            appendOutput('result', resultStr);
+                        }
                     }
                 }
             } catch (error) {
@@ -283,8 +286,12 @@
 
         input.addEventListener('keypress', (e) => {
             if (e.key === 'Enter') {
-                evaluate();
+                evaluateScheme();
             }
+        });
+
+        evalBtn.addEventListener('click', () => {
+            evaluateScheme();
         });
 
         // Initialization
@@ -318,6 +325,45 @@
                                 outputBuffer += char;
                             }
                         }
+                    },
+                    "_": {},
+                    "console": {
+                        "log": console.log.bind(console),
+                        "error": console.error.bind(console),
+                        "warn": console.warn.bind(console),
+                        "info": console.info.bind(console)
+                    },
+                    "wasm:js-string": {
+                        "cast": (s) => s || "",
+                        "test": (s) => typeof s === 'string',
+                        "fromCharCodeArray": (arr, start, len) => {
+                            const codes = [];
+                            for (let i = 0; i < len; i++) {
+                                codes.push(arr[start + i] || 0);
+                            }
+                            return String.fromCharCode(...codes);
+                        },
+                        "intoCharCodeArray": (s, arr, start) => {
+                            const str = s || "";
+                            for (let i = 0; i < str.length; i++) {
+                                arr[start + i] = str.charCodeAt(i);
+                            }
+                        },
+                        "fromCharCode": (c) => String.fromCharCode(c || 0),
+                        "fromCodePoint": (c) => String.fromCodePoint(c || 0),
+                        "charCodeAt": (s, i) => (s || "").charCodeAt(i || 0) || 0,
+                        "codePointAt": (s, i) => (s || "").codePointAt(i || 0) || 0,
+                        "length": (s) => (s || "").length,
+                        "concat": (a, b) => (a || "") + (b || ""),
+                        "substring": (s, start, end) => (s || "").substring(start, end),
+                        "equals": (a, b) => (a || "") === (b || ""),
+                        "compare": (a, b) => {
+                            const sa = a || "";
+                            const sb = b || "";
+                            if (sa < sb) return -1;
+                            if (sa > sb) return 1;
+                            return 0;
+                        }
                     }
                 };
 
@@ -325,17 +371,15 @@
                 wasmInstance = instance;
 
                 // Display welcome message
-                appendOutput('result', 'MoonScheme v0.1.0 - R5RS Scheme Interpreter');
-                appendOutput('result', 'WebAssembly-GC Interactive REPL');
+                appendOutput('', 'MoonScheme v0.1.0 - R5RS Scheme Interpreter');
+                appendOutput('', 'WebAssembly-GC Interactive REPL');
                 appendOutput('', '');
-                appendOutput('', 'Type Scheme expressions below or try the examples!');
-                appendOutput('', 'Definitions persist across evaluations.');
+                appendOutput('', 'Try entering: (+ 1 2 3)');
                 appendOutput('', '');
 
-                updateStatus('✓ Ready - Type expressions below', 'ready');
+                updateStatus('✓ Ready - MoonScheme Wasm-GC Interactive REPL', 'ready');
                 input.disabled = false;
                 evalBtn.disabled = false;
-                input.placeholder = 'Enter Scheme expression (press Enter)';
                 input.focus();
             } catch (error) {
                 updateStatus('Error: ' + error.message, 'error');

@@ -1,6 +1,6 @@
 # Running MoonScheme in the Browser
 
-This guide shows you how to run the MoonScheme WebAssembly demo locally.
+This guide shows you how to run the **fully interactive** MoonScheme WebAssembly REPL in your browser.
 
 ## Quick Start
 

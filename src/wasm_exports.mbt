@@ -3,24 +3,30 @@
 // Global persistent environment for the Wasm REPL
 let global_env : Env = create_global_env()
 
-// Evaluate a Scheme expression in the persistent global environment
-// This allows define, set!, etc. to persist across calls
+// Evaluate a Scheme expression and return the result as a string
 pub fn wasm_eval(input : String) -> String {
+  // Debug: print the input to console
+  println("DEBUG: Input received: " + input)
+
   match eval_string(input, global_env) {
     Ok(result) => {
       if is_nil(result) {
-        "" // Don't display anything for definitions
+        ""
       } else {
-        result.to_string()
+        let result_str = result.to_string()
+        println("DEBUG: Result is: " + result_str)
+        result_str
       }
     }
-    Err(error) => "Error: " + error.to_string()
+    Err(error) => {
+      let error_str = "Error: " + error.to_string()
+      println("DEBUG: Error is: " + error_str)
+      error_str
+    }
   }
 }
 
 // Reset the REPL environment to initial state
 pub fn wasm_reset_env() -> Unit {
-  // Note: We can't reassign global_env, but we can clear and repopulate it
-  // For now, this is a no-op. A full reset would require module reload.
   ()
 }
