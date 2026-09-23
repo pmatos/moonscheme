@@ -149,6 +149,7 @@ All development follows a phase-based approach with checkpoint commits:
 - Include: Feature summary, technical notes, test count, target status
 - Each phase should be a working, tested increment
 - Before pushing upstream, squash all `[checkpoint]` commits
+- Update `TASKS.md` (see Progress Tracking below) in the same checkpoint commit
 
 ### Bug Tracking
 MoonBit compiler bugs are documented in `moonbit-bugs/` with:
@@ -162,26 +163,15 @@ MoonBit compiler bugs are documented in `moonbit-bugs/` with:
 - Use `create_global_env()` in tests that need primitives
 - Check all tests pass before creating checkpoint commits
 
-## Current Implementation Status
+## Progress Tracking
 
-**Completed (Phases 1-6):**
-- ✅ Core data structures (numbers, booleans, strings, chars, symbols, pairs)
-- ✅ S-expression reader/parser with quote sugar
-- ✅ Evaluator with self-evaluating forms
-- ✅ Special forms: quote, if, lambda, define, set!, begin, let, let*, letrec, cond, case
-- ✅ Lexical closures with proper environment capture
-- ✅ Recursive functions (factorial tested)
-- ✅ Arithmetic: +, -, *, /, =, <, >, <=, >=
-- ✅ List operations: cons, car, cdr, list, null?, pair?
-- ✅ Type predicates: number?, boolean?, symbol?, string?, char?, procedure?
-- ✅ Logic: not
+Implementation progress (completed phases, remaining work, test counts) is **not** tracked in this file. It lives in a Claude-owned `TASKS.md` at the repo root, maintained as a checklist that Claude keeps current as it works:
 
-**Test Status:** 75/75 tests passing on both Wasm-GC and native C
+- If `TASKS.md` doesn't exist yet, create it. Seed it from the repo history of this section (`git log -p -- CLAUDE.md` shows the old "Current Implementation Status" phase list), then verify each item against the actual code and test suite before marking anything done — a hand-edited status section like that one tends to go stale.
+- Use `- [ ]` / `- [x]` checkbox items, one per task or phase.
+- Read `TASKS.md` at the start of a session, and again after any context-window summarization, to reorient on what's done and what's next.
+- Tick an item off as soon as it's done and tests pass on both the Wasm-GC and native targets — don't batch updates.
+- When new work is discovered mid-task (bugs, follow-ups, needed MoonBit workarounds), append it to `TASKS.md` immediately rather than only handling it inline.
+- Do not hand-edit phase status, "Completed"/"Remaining" lists, or test counts back into this file. CLAUDE.md should stay static guidance; `TASKS.md` is where progress state lives, and unlike prose baked into this file, it survives context-window summarization across sessions.
 
-**Remaining Work:**
-- Phase 7: More built-ins (string operations, character operations, display/write)
-- Phase 8: Chibi R5RS test suite integration
-- Phase 9: Guile test suite integration
-- Phase 10: REPL implementation
-- Phase 11: Documentation and examples
-- Moonbit documentation is at /home/pmatos/dev/moonbit-docs . This contains information about the moonbit language and should be checked often when there are doubts about language features and capabilities.
+Moonbit documentation is at /home/pmatos/dev/moonbit-docs . This contains information about the moonbit language and should be checked often when there are doubts about language features and capabilities.
